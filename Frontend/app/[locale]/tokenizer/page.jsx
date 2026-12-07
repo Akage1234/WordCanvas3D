@@ -81,7 +81,7 @@ function tokenHtml(t, showWs, tr, join) {
     .map((p) =>
       "text" in p
         ? escapeHtml(showWs ? markWhitespace(p.text) : p.text)
-        : `<span title="${escapeHtml(join ? tr("partialTitleOf", { char: join }) : tr("partialTitle"))}" class="mx-px rounded-sm px-0.5 font-mono text-[0.8em] ring-1 ring-inset ring-white/50">‹${toHex(p.bytes)}›</span>`
+        : `<bdi dir="ltr" title="${escapeHtml(join ? tr("partialTitleOf", { char: join }) : tr("partialTitle"))}" class="mx-px rounded-sm px-0.5 font-mono text-[0.8em] ring-1 ring-inset ring-white/50">‹${toHex(p.bytes)}›</bdi>`
     )
     .join("");
 }
